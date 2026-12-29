@@ -17,7 +17,7 @@ struct ContentView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
         }
-        .background { GlassBackgroundView() }
+        .background { GlassBackgroundView(track: player.currentTrack) }
         .preferredColorScheme(.dark)
         .fullScreenCover(isPresented: $isPresentingPlayer) {
             NowPlayingView(player: player)

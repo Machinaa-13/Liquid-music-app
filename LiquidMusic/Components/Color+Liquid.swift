@@ -7,13 +7,35 @@ extension Color {
 }
 
 struct GlassBackgroundView: View {
+    let track: Track
+
+    private var primaryColor: Color {
+        track.colors.first ?? .purple
+    }
+
+    private var secondaryColor: Color {
+        track.colors.count > 1 ? track.colors[1] : primaryColor
+    }
+
+    private var tertiaryColor: Color {
+        track.colors.count > 2 ? track.colors[2] : secondaryColor
+    }
+
     var body: some View {
         ZStack {
-            Color.liquidBackground
+            LinearGradient(
+                colors: [
+                    Color.liquidBackground,
+                    primaryColor.opacity(0.20),
+                    Color.liquidBackground
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
 
             Circle()
                 .fill(RadialGradient(
-                    colors: [Color.purple.opacity(0.55), Color.clear],
+                    colors: [primaryColor.opacity(0.58), Color.clear],
                     center: .center,
                     startRadius: 0,
                     endRadius: 260
@@ -23,7 +45,7 @@ struct GlassBackgroundView: View {
 
             Circle()
                 .fill(RadialGradient(
-                    colors: [Color.pink.opacity(0.38), Color.clear],
+                    colors: [secondaryColor.opacity(0.42), Color.clear],
                     center: .center,
                     startRadius: 0,
                     endRadius: 240
@@ -33,7 +55,7 @@ struct GlassBackgroundView: View {
 
             Circle()
                 .fill(RadialGradient(
-                    colors: [Color.cyan.opacity(0.30), Color.clear],
+                    colors: [tertiaryColor.opacity(0.34), Color.clear],
                     center: .center,
                     startRadius: 0,
                     endRadius: 250
@@ -49,6 +71,7 @@ struct GlassBackgroundView: View {
             )
             .allowsHitTesting(false)
         }
+        .animation(.easeInOut(duration: 0.85), value: track.id)
         .ignoresSafeArea()
     }
 }

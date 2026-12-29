@@ -130,7 +130,7 @@ struct NowPlayingView: View {
             }
             .padding(24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background { GlassBackgroundView() }
+            .background { GlassBackgroundView(track: player.currentTrack) }
         }
         .preferredColorScheme(.dark)
     }
