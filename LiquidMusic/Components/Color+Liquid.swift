@@ -26,7 +26,7 @@ struct GlassBackgroundView: View {
             LinearGradient(
                 colors: [
                     Color.liquidBackground,
-                    primaryColor.opacity(0.20),
+                    primaryColor.opacity(0.12),
                     Color.liquidBackground
                 ],
                 startPoint: .topLeading,
@@ -35,7 +35,7 @@ struct GlassBackgroundView: View {
 
             Circle()
                 .fill(RadialGradient(
-                    colors: [primaryColor.opacity(0.58), Color.clear],
+                    colors: [primaryColor.opacity(0.30), Color.clear],
                     center: .center,
                     startRadius: 0,
                     endRadius: 260
@@ -45,7 +45,7 @@ struct GlassBackgroundView: View {
 
             Circle()
                 .fill(RadialGradient(
-                    colors: [secondaryColor.opacity(0.42), Color.clear],
+                    colors: [secondaryColor.opacity(0.22), Color.clear],
                     center: .center,
                     startRadius: 0,
                     endRadius: 240
@@ -55,7 +55,7 @@ struct GlassBackgroundView: View {
 
             Circle()
                 .fill(RadialGradient(
-                    colors: [tertiaryColor.opacity(0.34), Color.clear],
+                    colors: [tertiaryColor.opacity(0.18), Color.clear],
                     center: .center,
                     startRadius: 0,
                     endRadius: 250
@@ -65,7 +65,7 @@ struct GlassBackgroundView: View {
         }
         .overlay {
             LinearGradient(
-                colors: [.white.opacity(0.055), .clear, .white.opacity(0.025)],
+                colors: [.white.opacity(0.025), .clear, .white.opacity(0.015)],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -86,18 +86,18 @@ struct GlassCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .fill(.ultraThinMaterial)
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(tint.opacity(0.12))
+                    .fill(tint.opacity(0.07))
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .stroke(
                         LinearGradient(
-                            colors: [.white.opacity(0.55), .white.opacity(0.08)],
+                            colors: [.white.opacity(0.22), .white.opacity(0.04)],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         ),
-                        lineWidth: 0.8
+                        lineWidth: 0.6
                     )
             }
-            .shadow(color: .black.opacity(0.24), radius: 18, y: 10)
+            .shadow(color: .black.opacity(0.14), radius: 12, y: 6)
     }
 }
 

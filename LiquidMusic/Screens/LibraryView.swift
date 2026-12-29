@@ -47,9 +47,7 @@ struct LibraryView: View {
                             track: track,
                             isCurrent: player.currentTrack.id == track.id,
                             isPlaying: player.isPlaying,
-                            isLiked: true,
-                            onSelect: { player.select(track) },
-                            onLike: { player.toggleLike(track) }
+                            onSelect: { player.select(track) }
                         )
                     }
                 }

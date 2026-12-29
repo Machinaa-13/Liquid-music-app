@@ -1,6 +1,6 @@
 # Liquid Music for iOS
 
-A native iPhone music app built with SwiftUI. The interface combines the uploaded Apple mobile page’s large cards and bold typography with an all-glass treatment: ultra-thin materials, translucent artwork, refractive borders, and glass surfaces throughout the screens and player. The ambient background takes its colors from the current track’s cover and animates over 0.85 seconds when the track changes.
+A native iPhone music app built with SwiftUI. The For You screen pairs one compact featured album with three plain track rows and a combined mini-player and tab-bar dock. Quiet translucent surfaces sit over a subtle ambient background that takes its colors from the current track’s cover and animates over 0.85 seconds when the track changes.
 
 ## Design previews
 
@@ -12,7 +12,7 @@ A native iPhone music app built with SwiftUI. The interface combines the uploade
 
 ![Slow Motion album-reactive design preview](docs/ios-design-preview-cyan.png)
 
-These images are static design renders, not iOS Simulator captures. The app itself is implemented natively in SwiftUI.
+These images are static design renders, not iOS Simulator captures. Both updated 390×844 renders were visually inspected for contrast, clipping, overlap, and the simplified layout. The app itself is implemented natively in SwiftUI.
 
 ## Requirements
 
@@ -46,14 +46,16 @@ Replace `iPhone 16` with a simulator from `xcrun simctl list devices available` 
 ## Included
 
 - For You, Browse, Library, and Search tabs
-- Glass cards, lists, search, playlist surfaces, tab bar, and mini player over an animated album-reactive background
-- A full-screen glass Now Playing view with seek, repeat, like, previous, and next controls
+- One compact featured album and three plain For You track rows
+- A combined mini-player and tab-bar dock
+- Quiet playlist and search surfaces over a subtle animated album-reactive background
+- A full-screen Now Playing view with seek, repeat, like, previous, and next controls
 - Simulated playback with sample tracks; no audio files or external media services
 - Generated SwiftUI artwork and native app icons
 - XCTest coverage for playback and filtering logic in `LiquidMusicTests/PlayerLogicTests.swift`
 
 ## Verification status
 
-The Swift sources pass a Tree-sitter Swift grammar parse, and the Xcode project passes independent pbxproj parsing, identifier-reference checks, JSON validation, plist validation, and scheme XML validation.
+All 18 Swift sources pass a Tree-sitter Swift grammar parse. The simplified `TrackRowView` initializer and all three call sites pass consistency checks, and JSON, plist, and scheme XML validation pass. `git diff --check` also passes.
 
 SwiftUI compilation, XCTest execution, and Simulator rendering require macOS and Xcode. The current Linux sandbox cannot perform those checks, so no simulator build or capture is claimed.

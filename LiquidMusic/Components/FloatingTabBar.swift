@@ -23,7 +23,7 @@ struct FloatingTabBar: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 9)
                     .background(
-                        isSelected ? Color.accentColor.opacity(0.12) : Color.clear,
+                        isSelected ? Color.accentColor.opacity(0.08) : Color.clear,
                         in: Capsule()
                     )
                     .contentShape(Capsule())
@@ -34,6 +34,5 @@ struct FloatingTabBar: View {
             }
         }
         .padding(7)
-        .glassCard(cornerRadius: 35, tint: Color.accentColor)
     }
 }

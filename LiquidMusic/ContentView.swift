@@ -8,13 +8,14 @@ struct ContentView: View {
         ZStack(alignment: .bottom) {
             currentScreen
 
-            VStack(spacing: 10) {
+            VStack(spacing: 0) {
                 MiniPlayerView(player: player) {
                     isPresentingPlayer = true
                 }
                 FloatingTabBar(selection: $player.selectedTab)
             }
-            .padding(.horizontal, 16)
+            .glassCard(cornerRadius: 28, tint: player.currentTrack.colors[0])
+            .padding(.horizontal, 12)
             .padding(.bottom, 8)
         }
         .background { GlassBackgroundView(track: player.currentTrack) }

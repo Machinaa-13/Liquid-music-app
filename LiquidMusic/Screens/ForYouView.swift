@@ -3,51 +3,31 @@ import SwiftUI
 struct ForYouView: View {
     @ObservedObject var player: PlayerStore
 
-    private let columns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
-    ]
-
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 20) {
                 header
 
                 FeaturedTrackCard(track: SampleData.featuredTrack) {
                     player.select(SampleData.featuredTrack)
                 }
 
-                SectionHeaderView(title: "Quick picks", detail: "Made for you")
-
-                LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(Array(SampleData.tracks.prefix(4))) { track in
-                        QuickPickCard(
-                            track: track,
-                            isPlaying: player.currentTrack.id == track.id && player.isPlaying
-                        ) {
-                            player.select(track)
-                        }
-                    }
-                }
-
                 SectionHeaderView(title: "Recently played")
 
-                VStack(spacing: 10) {
-                    ForEach(Array(SampleData.tracks.prefix(4))) { track in
+                VStack(spacing: 2) {
+                    ForEach(Array(SampleData.tracks.prefix(3))) { track in
                         TrackRowView(
                             track: track,
                             isCurrent: player.currentTrack.id == track.id,
                             isPlaying: player.isPlaying,
-                            isLiked: player.isLiked(track),
-                            onSelect: { player.select(track) },
-                            onLike: { player.toggleLike(track) }
+                            onSelect: { player.select(track) }
                         )
                     }
                 }
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
-            .padding(.bottom, 200)
+            .padding(.bottom, 170)
         }
     }
 
@@ -69,10 +49,10 @@ struct ForYouView: View {
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 44, height: 44)
                 .background(.ultraThinMaterial, in: Circle())
-                .background(Color.accentColor.opacity(0.18), in: Circle())
+                .background(Color.accentColor.opacity(0.12), in: Circle())
                 .overlay {
                     Circle()
-                        .stroke(.white.opacity(0.8), lineWidth: 1)
+                        .stroke(.white.opacity(0.28), lineWidth: 0.7)
                 }
                 .accessibilityLabel("Profile")
         }
@@ -85,94 +65,50 @@ private struct FeaturedTrackCard: View {
 
     var body: some View {
         Button(action: action) {
-            ZStack(alignment: .bottomLeading) {
-                LinearGradient(
-                    colors: [
-                        Color.black.opacity(0.38),
-                        track.colors[0].opacity(0.42),
-                        track.colors[1].opacity(0.26)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
+            HStack(spacing: 18) {
+                ArtworkView(track: track, cornerRadius: 22)
+                    .frame(width: 132, height: 132)
 
-                VStack {
-                    HStack {
-                        Spacer()
-                        ArtworkView(track: track, cornerRadius: 28)
-                            .frame(width: 180, height: 180)
-                    }
-                    .padding(.top, 26)
-                    .padding(.trailing, 18)
-                    Spacer()
-                }
-
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 7) {
                     Text("FEATURED ALBUM")
                         .font(.caption.weight(.semibold))
-                        .tracking(1.4)
+                        .tracking(1.2)
                         .foregroundStyle(.white.opacity(0.62))
 
                     Text(track.album)
-                        .font(.system(size: 36, weight: .bold, design: .rounded))
+                        .font(.title2.bold())
                         .foregroundStyle(.white)
+                        .lineLimit(2)
 
                     Text(track.artist)
-                        .font(.headline)
-                        .foregroundStyle(.white.opacity(0.75))
-
-                    Text("Late-night electronic soul for slow evenings.")
                         .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.65))
-                        .fixedSize(horizontal: false, vertical: true)
+                        .foregroundStyle(.white.opacity(0.75))
+                        .lineLimit(1)
 
                     Label("Play album", systemImage: "play.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 11)
-                        .background(.ultraThinMaterial, in: Capsule())
-                        .background(.white.opacity(0.14), in: Capsule())
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(.white.opacity(0.12), in: Capsule())
                         .foregroundStyle(.white)
                         .padding(.top, 4)
                 }
-                .padding(24)
+
+                Spacer(minLength: 0)
             }
-            .frame(height: 440)
-            .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-            .glassCard(cornerRadius: 32, tint: track.colors[0])
+            .padding(18)
+            .frame(maxWidth: .infinity)
+            .background {
+                LinearGradient(
+                    colors: [track.colors[0].opacity(0.34), track.colors[1].opacity(0.18)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .glassCard(cornerRadius: 26, tint: track.colors[0])
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Play \(track.album) by \(track.artist)")
-    }
-}
-
-private struct QuickPickCard: View {
-    let track: Track
-    let isPlaying: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 10) {
-                ArtworkView(track: track, cornerRadius: 18)
-                    .frame(height: 116)
-
-                Text(track.title)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
-                Text(track.artist)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-
-                Label(isPlaying ? "Playing" : "Play", systemImage: isPlaying ? "waveform" : "play.fill")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.accentColor)
-            }
-            .padding(12)
-            .glassCard(cornerRadius: 22, tint: track.colors[0])
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Play \(track.title) by \(track.artist)")
     }
 }

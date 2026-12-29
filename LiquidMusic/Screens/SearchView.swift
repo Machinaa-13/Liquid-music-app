@@ -59,9 +59,7 @@ struct SearchView: View {
                                 track: track,
                                 isCurrent: player.currentTrack.id == track.id,
                                 isPlaying: player.isPlaying,
-                                isLiked: player.isLiked(track),
-                                onSelect: { player.select(track) },
-                                onLike: { player.toggleLike(track) }
+                                onSelect: { player.select(track) }
                             )
                         }
                     }
