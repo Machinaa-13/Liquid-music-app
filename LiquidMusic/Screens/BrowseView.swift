@@ -31,6 +31,5 @@ struct BrowseView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 200)
         }
-        .background(Color.liquidBackground.ignoresSafeArea())
     }
 }

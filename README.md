@@ -1,6 +1,6 @@
 # Liquid Music for iOS
 
-A native iPhone music app built with SwiftUI. The interface uses the uploaded Apple mobile page as inspiration: a light grouped background, large continuous-corner cards, bold typography, generated gradient artwork, and a floating ultra-thin-material tab bar.
+A native iPhone music app built with SwiftUI. The interface combines the uploaded Apple mobile page’s large cards and bold typography with an all-glass treatment: an ambient colorful backdrop, ultra-thin materials, translucent artwork, refractive borders, and glass surfaces throughout the screens and player.
 
 ## Design preview
 
@@ -40,8 +40,8 @@ Replace `iPhone 16` with a simulator from `xcrun simctl list devices available` 
 ## Included
 
 - For You, Browse, Library, and Search tabs
-- A floating glass tab bar and mini player
-- A full-screen Now Playing view with seek, repeat, like, previous, and next controls
+- Glass cards, lists, search, playlist surfaces, tab bar, and mini player over an ambient blurred background
+- A full-screen glass Now Playing view with seek, repeat, like, previous, and next controls
 - Simulated playback with sample tracks; no audio files or external media services
 - Generated SwiftUI artwork and native app icons
 - XCTest coverage for playback and filtering logic in `LiquidMusicTests/PlayerLogicTests.swift`

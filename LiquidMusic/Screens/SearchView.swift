@@ -37,7 +37,7 @@ struct SearchView: View {
                     }
                 }
                 .padding(14)
-                .background(Color.liquidCard, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .glassCard(cornerRadius: 16, tint: Color.accentColor)
 
                 if results.isEmpty {
                     ContentUnavailableView(
@@ -70,6 +70,5 @@ struct SearchView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 200)
         }
-        .background(Color.liquidBackground.ignoresSafeArea())
     }
 }

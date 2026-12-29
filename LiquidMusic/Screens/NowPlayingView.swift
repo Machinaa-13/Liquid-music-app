@@ -59,6 +59,8 @@ struct NowPlayingView: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                 }
+                .padding(16)
+                .glassCard(cornerRadius: 20, tint: player.currentTrack.colors[0])
 
                 HStack(spacing: 20) {
                     Button {
@@ -89,7 +91,12 @@ struct NowPlayingView: View {
                             .font(.title2)
                             .foregroundStyle(.white)
                             .frame(width: 58, height: 58)
-                            .background(Color.accentColor, in: Circle())
+                            .background(.ultraThinMaterial, in: Circle())
+                            .background(Color.accentColor.opacity(0.38), in: Circle())
+                            .overlay {
+                                Circle()
+                                    .stroke(.white.opacity(0.38), lineWidth: 0.8)
+                            }
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
@@ -115,12 +122,16 @@ struct NowPlayingView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel("Like current track")
                 }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .glassCard(cornerRadius: 28, tint: player.currentTrack.colors[0])
 
                 Spacer(minLength: 0)
             }
             .padding(24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.liquidBackground.ignoresSafeArea())
+            .background { GlassBackgroundView() }
         }
+        .preferredColorScheme(.dark)
     }
 }

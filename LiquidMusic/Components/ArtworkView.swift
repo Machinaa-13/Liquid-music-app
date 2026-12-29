@@ -8,8 +8,11 @@ struct ArtworkView: View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
             ZStack {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(.ultraThinMaterial)
+
                 LinearGradient(
-                    colors: track.colors,
+                    colors: track.colors.map { $0.opacity(0.76) },
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
@@ -32,10 +35,17 @@ struct ArtworkView: View {
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(.white.opacity(0.3), lineWidth: 0.7)
+                    .stroke(
+                        LinearGradient(
+                            colors: [.white.opacity(0.65), .white.opacity(0.12)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 0.8
+                    )
             }
         }
-        .shadow(color: .black.opacity(0.16), radius: 12, y: 8)
+        .shadow(color: .black.opacity(0.24), radius: 14, y: 9)
         .accessibilityHidden(true)
     }
 }

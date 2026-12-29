@@ -53,6 +53,6 @@ struct TrackRowView: View {
             .accessibilityLabel(isLiked ? "Unlike \(track.title)" : "Like \(track.title)")
         }
         .padding(10)
-        .background(Color.liquidCard, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassCard(cornerRadius: 18, tint: track.colors[0])
     }
 }

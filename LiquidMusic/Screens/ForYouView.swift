@@ -49,7 +49,6 @@ struct ForYouView: View {
             .padding(.top, 12)
             .padding(.bottom, 200)
         }
-        .background(Color.liquidBackground.ignoresSafeArea())
     }
 
     private var header: some View {
@@ -69,7 +68,8 @@ struct ForYouView: View {
                 .font(.headline.weight(.semibold))
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 44, height: 44)
-                .background(Color.accentColor.opacity(0.12), in: Circle())
+                .background(.ultraThinMaterial, in: Circle())
+                .background(Color.accentColor.opacity(0.18), in: Circle())
                 .overlay {
                     Circle()
                         .stroke(.white.opacity(0.8), lineWidth: 1)
@@ -88,9 +88,9 @@ private struct FeaturedTrackCard: View {
             ZStack(alignment: .bottomLeading) {
                 LinearGradient(
                     colors: [
-                        Color.black,
-                        track.colors[0].opacity(0.72),
-                        track.colors[1].opacity(0.5)
+                        Color.black.opacity(0.38),
+                        track.colors[0].opacity(0.42),
+                        track.colors[1].opacity(0.26)
                     ],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
@@ -130,21 +130,18 @@ private struct FeaturedTrackCard: View {
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 18)
                         .padding(.vertical, 11)
-                        .background(.white, in: Capsule())
-                        .foregroundStyle(.black)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .background(.white.opacity(0.14), in: Capsule())
+                        .foregroundStyle(.white)
                         .padding(.top, 4)
                 }
                 .padding(24)
             }
             .frame(height: 440)
             .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 32, style: .continuous)
-                    .stroke(.white.opacity(0.16), lineWidth: 0.8)
-            }
+            .glassCard(cornerRadius: 32, tint: track.colors[0])
         }
         .buttonStyle(.plain)
-        .shadow(color: track.colors[0].opacity(0.24), radius: 22, y: 12)
         .accessibilityLabel("Play \(track.album) by \(track.artist)")
     }
 }
@@ -173,7 +170,7 @@ private struct QuickPickCard: View {
                     .foregroundStyle(Color.accentColor)
             }
             .padding(12)
-            .background(Color.liquidCard, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .glassCard(cornerRadius: 22, tint: track.colors[0])
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Play \(track.title) by \(track.artist)")

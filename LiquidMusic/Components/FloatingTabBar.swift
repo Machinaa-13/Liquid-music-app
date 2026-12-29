@@ -34,11 +34,6 @@ struct FloatingTabBar: View {
             }
         }
         .padding(7)
-        .background(.ultraThinMaterial, in: Capsule())
-        .overlay {
-            Capsule()
-                .stroke(.white.opacity(0.65), lineWidth: 0.6)
-        }
-        .shadow(color: .black.opacity(0.14), radius: 20, y: 10)
+        .glassCard(cornerRadius: 35, tint: Color.accentColor)
     }
 }

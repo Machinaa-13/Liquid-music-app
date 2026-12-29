@@ -36,17 +36,17 @@ struct MiniPlayerView: View {
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(Color.accentColor)
                     .frame(width: 40, height: 40)
-                    .background(Color.accentColor.opacity(0.12), in: Circle())
+                    .background(.ultraThinMaterial, in: Circle())
+                    .background(Color.accentColor.opacity(0.18), in: Circle())
+                    .overlay {
+                        Circle()
+                            .stroke(.white.opacity(0.28), lineWidth: 0.7)
+                    }
             }
             .buttonStyle(.plain)
             .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
         }
         .padding(10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(.white.opacity(0.6), lineWidth: 0.6)
-        }
-        .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
+        .glassCard(cornerRadius: 22, tint: player.currentTrack.colors[0])
     }
 }

@@ -28,7 +28,7 @@ struct LibraryView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.accentColor)
                 .padding(18)
-                .background(Color.liquidCard, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .glassCard(cornerRadius: 20, tint: Color.accentColor)
 
                 SectionHeaderView(title: "Playlists")
 
@@ -57,6 +57,5 @@ struct LibraryView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 200)
         }
-        .background(Color.liquidBackground.ignoresSafeArea())
     }
 }
