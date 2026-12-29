@@ -1,26 +1,53 @@
-# Liquid Music
+# Liquid Music for iOS
 
-A responsive glass-style music player mock built with React and TypeScript. It includes macOS-inspired window chrome, generated artwork, playlists, search, a queue, and simulated playback controls. No audio files or external media assets are required.
+A native iPhone music app built with SwiftUI. The interface uses the uploaded Apple mobile page as inspiration: a light grouped background, large continuous-corner cards, bold typography, generated gradient artwork, and a floating ultra-thin-material tab bar.
 
-## Desktop
+## Design preview
 
-![Liquid Music desktop mock](docs/liquid-music-desktop.png)
+![Liquid Music iOS design preview](docs/ios-design-preview.png)
 
-## Mobile
+This image is a static design render, not an iOS Simulator capture. The app itself is implemented natively in SwiftUI.
 
-![Liquid Music mobile mock](docs/liquid-music-mobile.png)
+## Requirements
 
-## Run locally
+- A Mac with Xcode 16 or later
+- iOS 17 or later as the deployment target
+- An Apple Developer team for signing when running on a physical device
+
+## Open and run
+
+1. Open `LiquidMusic.xcodeproj` in Xcode.
+2. Select the shared `LiquidMusic` scheme and an iPhone Simulator.
+3. Select your team under **Signing & Capabilities** if running on a physical device.
+4. Press **Run**.
+
+You can also build from the command line:
 
 ```sh
-npm install
-npm run dev
+xcodebuild -project LiquidMusic.xcodeproj -scheme LiquidMusic \
+  -destination 'generic/platform=iOS Simulator' build
 ```
 
-## Checks
+Run the XCTest suite on an available simulator:
 
 ```sh
-npm run typecheck
-npm test
-npm run build
+xcodebuild -project LiquidMusic.xcodeproj -scheme LiquidMusic \
+  -destination 'platform=iOS Simulator,name=iPhone 16' test
 ```
+
+Replace `iPhone 16` with a simulator from `xcrun simctl list devices available` if needed.
+
+## Included
+
+- For You, Browse, Library, and Search tabs
+- A floating glass tab bar and mini player
+- A full-screen Now Playing view with seek, repeat, like, previous, and next controls
+- Simulated playback with sample tracks; no audio files or external media services
+- Generated SwiftUI artwork and native app icons
+- XCTest coverage for playback and filtering logic in `LiquidMusicTests/PlayerLogicTests.swift`
+
+## Verification status
+
+The Swift sources pass a Tree-sitter Swift grammar parse, and the Xcode project passes independent pbxproj parsing, identifier-reference checks, JSON validation, plist validation, and scheme XML validation.
+
+SwiftUI compilation, XCTest execution, and Simulator rendering require macOS and Xcode. The current Linux sandbox cannot perform those checks, so no simulator build or capture is claimed.
